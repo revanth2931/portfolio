@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Revanth's portfolio</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+  integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA=="
+  crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  </head>
+  <body>
+    <div id="header">
+      <div class="container">
+        <nav>
+          <img src="images/logof.png" alt="Logo" />
+          <ul id="sidemenu">
+            <li><a href="#header">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">services</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><i class="fa-solid fa-xmark" onclick="closemenu()"></i></li>
+          </ul>
+          <i class="fa-solid fa-bars" onclick="openmenu()"></i>
+        </nav>
+        <div class="header-text">
+          <p>I Build Cool Stuff for the Web</p>
+          <h1>Hi, I'm <span>Revanth</span></h1>
+        </div>
+      </div>
+
+    </div>
+    <!-- -----------about --------------- -->
+    <div id="about">
+      <div class="container">
+        <div class="row">
+          <div class="col-1">
+            <img src="images/user.png" alt="About Me" />
+          </div>
+          <div class="col-2">
+            <h1>About Me</h1>
+            <p>
+              I am a Front End Developer with a passion for creating beautiful
+              and functional web applications. I have experience in HTML, CSS,
+              and JavaScript, and I love to learn new technologies.
+            </p>
+            <div class="tab-titles">
+              <p class="tab-links active-link" onclick="opentab('skills')">
+                skills
+              </p>
+              <p class="tab-links" onclick="opentab('experience')">
+                experience
+              </p>
+              <p class="tab-links" onclick="opentab('education')">education</p>
+            </div>
+            <div class="tab-contents active-tab" id="skills">
+              <ul>
+                <li><span>UI/UX</span><br />Designing Web/App interfaces</li>
+                <li><span>Web Development</span><br />Web app Development</li>
+                <li>
+                  <span>App Development</span><br />Building Android/ iOS apps
+                </li>
+              </ul>
+            </div>
+
+            <div class="tab-contents" id="experience">
+              <ul>
+                <li>
+                  <span>Internship</span><br />Web Development Intern at XYZ
+                  (2025)
+                </li>
+                <li>
+                  <span>Project</span><br />Built a recipie suggestion website
+                  (2025)
+                </li>
+                <li>
+                  <span>Hackathon</span><br />participated in Smart India
+                  Hackathon 2024
+                </li>
+              </ul>
+            </div>
+
+            <div class="tab-contents" id="education">
+              <ul>
+                <li><span>B.Tech (CSE)</span><br />IIIT pune(2023-present)</li>
+                <li>
+                  <span>Intermediate</span><br />Resonance Junior College,
+                  Hyderabad (2021 - 2023)
+                </li>
+                <li>
+                  <span>10th</span><br />Narayana High School, Hyderabad (2021)
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- -----------services --------------- -->
+    <div id="services">
+      <div class="container">
+        <h1 class="sub-title">My Services</h1>
+        <div class="services-list">
+          <div>
+            <i class="fa-solid fa-code"></i>
+            <h2>Web Development</h2>
+            <p>
+              Lorem, ipsum dolor sit amet consectetur adipisicing elit. Illum,
+              libero? Architecto minus voluptatum ducimus asperiores doloremque
+              suscipit molestias nostrum voluptatibus eos
+            </p>
+            <a href="#" onclick="alert('Sorry,Nothing to read here')">Read More</a>
+          </div>
+
+          <div>
+            <i class="fa-solid fa-crop-simple"></i>
+            <h2>UI/UX</h2>
+            <p>
+              Lorem, ipsum dolor sit amet consectetur adipisicing elit. Illum,
+              libero? Architecto minus voluptatum ducimus asperiores doloremque
+              suscipit molestias nostrum voluptatibus eos
+            </p>
+            <a href="#" onclick="alert('Sorry,Nothing to read here')">Read More</a>
+          </div>
+
+          <div>
+            <i class="fa-brands fa-app-store"></i>
+            <h2>App Development</h2>
+            <p>
+              Lorem, ipsum dolor sit amet consectetur adipisicing elit. Illum,
+              libero? Architecto minus voluptatum ducimus asperiores doloremque
+              suscipit molestias nostrum voluptatibus eos
+            </p>
+            <a href="#" onclick="alert('Sorry,Nothing to read here')">Read More</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- -------------portfolio---------------------- -->
+    <div id="portfolio">
+      <div class="container">
+        <h1 class="sub-title">My work</h1>
+        <div class="work-list">
+          <div class="work">
+            <img src="images/work-1.png" alt="Portfolio 1" />
+            <div class="layer">
+              <h2>Recipe Finder App</h2>
+            <p>
+              Have you ever wondered what to cook with the ingredients you have? <br>This app helps you find recipes based on the ingredients you input.
+              
+            </p>
+           <a href="https://recipeee-finderrr.netlify.app/" target="_blank" rel="noopener noreferrer" title="Open App">
+              <i class="fa-solid fa-up-right-from-square"></i>
+            </a>
+
+            </div>
+          </div>
+
+          <div class="work">
+            <img src="images/work-2.png" alt="Portfolio 2" />
+           <div class="layer">
+              <h2>Music App</h2>
+            <p>
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Quasi,
+              voluptatum.
+            </p>
+            <a href="#" title="open" onclick="alert('comming soon')"><i class="fa-solid fa-up-right-from-square"></i></a>
+            </div>
+          </div>
+
+          <div class="work">
+            <img src="images/work-3.png" alt="Portfolio 3" />
+            <div class="layer">
+              <h2>Online Shopping App</h2>
+            <p>
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Quasi,
+              voluptatum.
+            </p>
+            <a href="#" title="open" onclick="alert('comming soon')"><i class="fa-solid fa-up-right-from-square"></i></a>
+            </div>
+          </div>
+        </div>
+        <a class="fancy-button" href="#" onclick="alert('There is nothing to see')">
+          <div class="background-effect">
+            <div class="circle-glow"></div>
+            <div class="blur-glow"></div>
+          </div>
+          <span>See More</span>
+          <svg viewBox="0 0 17 9" xmlns="http://www.w3.org/2000/svg">
+            <path fill="currentColor" d="M12.495 0L16.99 4.495 12.495 8.99l-.99-.99 2.805-2.805H0v-1.4h14.31L11.505.99z"/>
+          </svg>
+        </a>
+
+        
+      </div>
+      <!------------------------- contact ---------------- -->
+       <div id="contact">
+        <div class="container">
+          <h1 class="contact-title">Contact Me</h1>
+          <div class="row">
+            <div class="contact-left">
+              <p><i class="fa-solid fa-paper-plane"></i>contact@gmail.com</p>
+              <p><i class="fa-solid fa-phone"></i>+91 1234567890</p>
+              <div class="social-icons">
+                <a href="https://github.com/revanth2931" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/revanth-reddy-391735273/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin"></i></a>
+              
+              </div>
+              <a href="images/my-cv.pdf" download class="fancy-button">
+              <div class="background-effect">
+                <div class="circle-glow"></div>
+                <div class="blur-glow"></div>
+              </div>
+              <span>Download CV</span>
+              <svg viewBox="0 0 17 9" xmlns="http://www.w3.org/2000/svg">
+                <path fill="currentColor" d="M12.495 0L16.99 4.495 12.495 8.99l-.99-.99 2.805-2.805H0v-1.4h14.31L11.505.99z"/>
+              </svg>
+            </a>
+
+
+            </div>
+            <div class="contact-right">
+              <form action="https://api.web3forms.com/submit" method="POST">
+                <input type="hidden" name="access_key" value="023f20e1-f609-4351-9115-7c6ae64bf700">
+                <input type="text" name="Name" placeholder="Your Name" required />
+                <input type="email" name="email" placeholder="Your Email" required />
+                <textarea
+                  name="Message"
+                  id=""
+                  cols="30"
+                  rows="10" 
+                  placeholder="Your Message"
+                  required
+                ></textarea>
+                <button type="submit" class="fancy-button">
+                <div class="background-effect">
+                  <div class="circle-glow"></div>
+                  <div class="blur-glow"></div>
+                </div>
+                <span>Send Message</span>
+                <svg viewBox="0 0 17 9" xmlns="http://www.w3.org/2000/svg">
+                  <path fill="currentColor" d="M12.495 0L16.99 4.495 12.495 8.99l-.99-.99 2.805-2.805H0v-1.4h14.31L11.505.99z"/>
+                </svg>
+              </button>
+                <p class="form-message"></p>
+
+              </form>
+
+            </div>
+
+          </div>
+          
+        </div>
+        <div class="copyright">
+          <p>&copy; 2025 Revanth. All rights reserved.</p>
+          
+        </div>
+       </div>
+      
+  </body>
+  <script>
+    var tablinks = document.getElementsByClassName("tab-links");
+    var tabcontents = document.getElementsByClassName("tab-contents");
+    function opentab(tabname) {
+      for (tablink of tablinks) {
+        tablink.classList.remove("active-link");
+      }
+      for (tabcontent of tabcontents) {
+        tabcontent.classList.remove("active-tab");
+      }
+      document.getElementById(tabname).classList.add("active-tab");
+      event.currentTarget.classList.add("active-link");
+    }
+
+
+     var sidemenu = document.getElementById("sidemenu");
+  var menuIcon = document.querySelector(".fa-bars");
+  var closeIcon = document.querySelector(".fa-xmark");
+
+  function openmenu() {
+    sidemenu.style.right = "0";
+    menuIcon.style.display = "none";
+    closeIcon.style.display = "block";
+  }
+
+  function closemenu() {
+    sidemenu.style.right = "-200px";
+    menuIcon.style.display = "block";
+    closeIcon.style.display = "none";
+  }
+
+
+
+
+  // For all buttons with class "fancy-button"
+  document.querySelectorAll('.fancy-button').forEach(button => {
+    const glow = button.querySelector('.background-effect');
+
+    button.addEventListener('mouseenter', () => {
+      glow.style.opacity = '1';
+    });
+
+    button.addEventListener('mousemove', (e) => {
+      const rect = button.getBoundingClientRect();
+      const x = e.clientX - rect.left - glow.offsetWidth / 2;
+      const y = e.clientY - rect.top - glow.offsetHeight / 2;
+      glow.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    button.addEventListener('mouseleave', () => {
+      glow.style.opacity = '0';
+      glow.style.transform = 'translate(-50%, -50%)';
+    });
+  });
+  </script>
+</html>
