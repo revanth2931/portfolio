@@ -21,11 +21,13 @@ body {
   background-position: center;
 }
 
-.work img {
-  height: 100%;
-  width: auto;
-  border-radius: 10px;
+.card-front img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 14px;
 }
+
 .container {
   padding: 10px 10%;
   padding-top: 20px; /* add top padding so content is not hidden behind nav */
@@ -241,6 +243,8 @@ nav ul li a:hover::after {
   transition: letter-spacing 0.3s, text-shadow 0.3s, filter 0.3s;
 }
 /* ------------------portfolio------------------------ */
+
+/* === Portfolio Section Base === */
 #portfolio {
   padding: 50px 0px;
 }
@@ -250,141 +254,121 @@ nav ul li a:hover::after {
   grid-gap: 40px;
   margin-top: 50px;
 }
+
+/* === Flip + Shine Animation === */
 .work {
-  position: relative;
+  perspective: 1200px;
+  border-radius: 14px;
   overflow: hidden;
-  border-radius: 10px;
-  transition: box-shadow 0.4s, transform 0.4s;
-  box-shadow: 0 2px 12px 0 #17084c33;
-  will-change: transform, box-shadow;
+  position: relative;
+  min-height: 320px;
+  height: 100%;
+  display: flex;
 }
 
-.work img {
-  width: 100%;
-  border-radius: 10px;
-  display: block;
-  transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55),
-    filter 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
-  will-change: transform, filter;
-}
-
-.work:hover {
-  transform: perspective(800px) rotateY(3deg) scale(1.05);
-  box-shadow: 0 10px 30px rgba(255, 0, 79, 0.3), 0 4px 12px rgba(23, 8, 76, 0.2);
-  transition: transform 0.5s ease, box-shadow 0.5s ease;
-}
-
-.work:hover img {
-  transform: scale(1.1) rotateZ(1deg);
-  filter: brightness(0.75) blur(1px) grayscale(0.2);
-  animation: shineEffect 1.5s ease-in-out forwards;
-}
-
-@keyframes shineEffect {
-  0% {
-    background: none;
-  }
-  100% {
-    background: linear-gradient(
-      120deg,
-      rgba(255, 255, 255, 0.3) 0%,
-      rgba(255, 255, 255, 0) 60%
-    );
-    background-size: 200% auto;
-  }
-}
-
-.layer {
+.card-inner {
+  position: relative;
   width: 100%;
   height: 100%;
-  background: linear-gradient(
-    120deg,
-    rgba(255, 0, 79, 0.82) 0%,
-    rgba(23, 8, 76, 0.82) 100%
-  );
-  border-radius: 10px;
+  transform-style: preserve-3d;
+  transition: transform 0.8s ease;
+}
+
+.work:hover .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
   position: absolute;
-  left: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 14px;
+  overflow: hidden;
   top: 0;
+  left: 0;
+}
+
+.card-front {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.card-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: brightness(0.95);
+  transition: filter 0.3s ease;
+}
+
+.work:hover .card-front img {
+  filter: brightness(0.6);
+}
+
+/* === Card Back === */
+.card-back {
+  background: linear-gradient(120deg, #17084c 0%, #a90f0f 100%);
+  transform: rotateY(180deg);
+  color: white;
   display: flex;
   justify-content: center;
   align-items: center;
   flex-direction: column;
-  padding: 0 40px;
+  padding: 40px;
   text-align: center;
+  box-shadow: 0 0 20px rgba(255, 0, 79, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.card-back h2 {
+  font-size: 1.8rem;
+  margin-bottom: 16px;
+  color: #fff;
   opacity: 0;
-  pointer-events: none;
-  transform: translateY(30px) scale(0.98);
-  transition: opacity 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55),
-    transform 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
-  will-change: opacity, transform;
+  transform: translateY(-10px);
+  animation: fadeInUp 0.6s 0.2s forwards;
 }
 
-.work:hover .layer {
-  opacity: 1;
-  pointer-events: auto;
-  transform: translateY(0) scale(1.02);
-  transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55),
-    opacity 0.5s ease-in-out;
-}
-
-.layer h2 {
+.card-back p {
+  font-size: 0.95rem;
+  line-height: 1.5;
   margin-bottom: 20px;
-  font-weight: 600;
-  color: #fff;
-  font-size: 2rem;
-  letter-spacing: 1.5px;
-  opacity: 0;
-  transform: translateY(-20px);
-  animation: fadeInUp 0.6s 0.15s forwards;
-}
-.container .work:hover .layer h2 {
-  animation: fadeInUp 0.6s 0.15s forwards;
-}
-
-.layer p {
   color: #fff;
   opacity: 0;
-  transform: translateY(20px);
-  animation: fadeInDown 0.6s 0.3s forwards;
+  transform: translateY(10px);
+  animation: fadeInDown 0.6s 0.4s forwards;
 }
 
-.work:hover .layer p {
-  animation: fadeInDown 0.6s 0.3s forwards;
-}
-
-.layer a {
+.card-back a {
   font-size: 22px;
-  margin-top: 28px;
-  margin-bottom: 10px;
+  margin-top: 10px;
   color: #ff004f;
   text-decoration: none;
-  line-height: 56px;
   background: #fff;
   width: 56px;
   height: 56px;
   border-radius: 50%;
   text-align: center;
+  line-height: 56px;
   display: inline-block;
   box-shadow: 0 2px 12px #ff004f33;
-  transition: background 0.3s, color 0.3s, transform 0.3s, box-shadow 0.3s;
+  transition: transform 0.3s, background 0.3s, color 0.3s;
   opacity: 0;
-  transform: scale(0.7);
-  animation: popIn 0.5s 0.5s forwards;
+  transform: scale(0.8);
+  animation: popIn 0.6s 0.6s forwards;
 }
 
-.work:hover .layer a {
-  animation: popIn 0.5s 0.5s forwards;
-}
-
-.layer a:hover {
+.card-back a:hover {
+  transform: scale(1.1);
   background: #ff004f;
   color: #fff;
-  transform: scale(1.15) rotate(-8deg);
-  box-shadow: 0 4px 24px #ff004f88;
 }
 
-/* Animations */
+/* === Animations === */
 @keyframes fadeInUp {
   to {
     opacity: 1;
@@ -403,6 +387,7 @@ nav ul li a:hover::after {
     transform: scale(1);
   }
 }
+
 .see-more-btn {
   display: inline-block;
   margin: 30px auto 0 auto;
